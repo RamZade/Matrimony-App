@@ -1,0 +1,77 @@
+package com.spring.jwt.entity;
+
+import jakarta.persistence.*;
+
+import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(name = "family_background")
+@Getter
+@Setter
+@Data
+public class FamilyBackground {
+
+    @Id
+    @Column(nullable = false, updatable = false)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer familyBackgroundId;
+
+    @Column(length = 45)
+    private String fatherName;
+
+    @Column(length = 45)
+    private String motherName;
+
+    @Column(length = 45)
+    private String fatherOccupation;
+
+    @Column(length = 45)
+    private String motherOccupation;
+
+    @Column(length = 45)
+    private String brother;
+
+    @Column(length = 45)
+    private String marriedBrothers;
+
+    @Column(length = 45)
+    private String sisters;
+
+    @Column(length = 45)
+    private String marriedSisters;
+
+    @Column(length = 45)
+    private Boolean interCasteInFamily;
+
+    @Column(length = 45)
+    private String parentResiding;
+
+    @Column(length = 45)
+    private String mamaSurname;
+
+    @Column(length = 45)
+    private String mamaPlace;
+
+    @Column(length = 45)
+    private String familyBackgroundCol;
+
+    @Column(length = 45)
+    private String relativeSurnames;
+
+  //  @Column
+ //   private Integer userId;
+
+    @OneToOne
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private User user;
+
+    @OneToOne(mappedBy = "familyBackground")
+    private Status status;
+
+
+
+}
+
+
